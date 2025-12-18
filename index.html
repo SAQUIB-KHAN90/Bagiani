@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>BAGIANI | Where Craftsmanship Meets Style</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        .no-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+
+        color: #ffffff;
+        * {
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+        .product-card:hover .img-primary {
+          opacity: 0;
+        }
+        .product-card:hover .img-secondary {
+          opacity: 1;
+        }
+      }
+
+      .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #dc2626;
+      }
+
+      /* Glassmorphism */
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .glass-nav {
+        background: rgba(5, 5, 5, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Animations */
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fade-in 0.6s ease-out forwards;
+      }
+
+      /* Red Glow Utilities */
+      .glow-red {
+        box-shadow: 0 0 40px -10px rgba(220, 38, 38, 0.3);
+      }
+      .text-glow {
+        text-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+      }
+      #search-overlay {
+        background-color: #000;
+      }
+      .headers-section {
+        background-color: #050505;
+      }
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-33.333%);
+        }
+      }
+
+      .animate-scroll {
+        animation: scroll 20s linear infinite;
+      }
+
+      .animate-scroll:hover {
+        animation-play-state: paused;
+      }
+      @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+      .stranger-font {
+        font-family: "Bebas Neue", sans-serif;
+        letter-spacing: 0.05em;
+      }
+      .bebas-font {
+        font-family: "Bebas Neue", sans-serif;
+      }
+
+      .video-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1rem;
+        aspect-ratio: 9/16;
+      }
+
+      .video-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 50%,
+          rgba(0, 0, 0, 0.7) 100%
+        );
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .play-button {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        z-index: 2;
+      }
+
+      .play-button:hover {
+        background: white;
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+
+      .mute-button {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 2;
+        transition: all 0.3s;
+      }
+
+      .mute-button:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+
+      .product-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1rem;
+        z-index: 2;
+      }
+
+      .scroll-container {
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-snap-type: x mandatory;
+      }
+
+      .scroll-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .scroll-item {
+        scroll-snap-align: start;
+      }
+
+      .slider-button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s;
+        z-index: 10;
+      }
+
+      .slider-button:hover {
+        background: #f3f4f6;
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .slider-button.left {
+        left: -25px;
+      }
+
+      .slider-button.right {
+        right: -25px;
+      }
+
+      .slider-button:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .slider-button:disabled:hover {
+        transform: translateY(-50%) scale(1);
+        background: white;
+      }
+    </style>
+  </head>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <body>
+    <!-- Search Popup Overlay -->
+    <div
+      id="searchOverlay"
+      class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden"
+    >
+      <div class="container mx-auto px-8 pt-24">
+        <div class="max-w-4xl mx-auto">
+          <div class="relative">
+            <input
+              type="text"
+              placeholder="Search for products..."
+              class="w-full bg-gray-900 text-white text-2xl px-8 py-6 rounded-lg border-2 border-red-600 focus:outline-none"
+            />
+            <button
+              id="closeSearch"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-3xl"
+              >×</button
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL NAVBAR -->
+    <nav class="w-full bg-black text-white px-8 py-4 flex items-center">
+      <!-- Left: Logo -->
+      <div class="text-6xl font-bold mr-24"> BAGIANI </div>
+
+      <!-- Nav Links (Start after logo, not centered) -->
+      <ul class="flex gap-12 text-sm font-medium">
+        <li class="hover:text-red-500 cursor-pointer">HOME</li>
+        <li class="hover:text-red-500 cursor-pointer">OUR STORY</li>
+        <li class="hover:text-red-500 cursor-pointer">BACKPACK</li>
+        <li class="hover:text-red-500 cursor-pointer">CABIN BAGS</li>
+        <li class="hover:text-red-500 cursor-pointer">LAPTOP BAGS</li>
+        <li class="hover:text-red-500 cursor-pointer">LUGGAGE</li>
+        <li class="hover:text-red-500 cursor-pointer">TROLLEY</li>
+      </ul>
+
+      <!-- Right Section -->
+      <div class="ml-auto flex items-center gap-6">
+        <!-- Search -->
+        <svg
+          class="w-5 h-5 cursor-pointer hover:text-red-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+          />
+        </svg>
+
+        <!-- Account -->
+        <svg
+          class="w-5 h-5 cursor-pointer hover:text-red-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+          />
+        </svg>
+
+        <!-- Cart -->
+        <svg
+          class="w-5 h-5 cursor-pointer hover:text-red-500"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 006.52 17h11.96M7 13l1.5 7m8.5-7l-1.5 7M9 21h.01M15 21h.01"
+          />
+        </svg>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div
+      class="h-screen bg-no-repeat bg-cover bg-center flex items-center"
+      style="background-image: url('./w3.jpg')"
+    >
+      <!-- LEFT TEXT -->
+      <div class="space-y-8 animate-fade-in order-2 lg:order-1 ml-10">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-500/30 bg-red-950/20 text-red-400 text-xs font-medium tracking-wide uppercase"
+        >
+          New Collection 2024
+        </div>
+
+        <div class="space-y-2">
+          <h1
+            class="text-6xl lg:text-8xl font-bold tracking-tighter leading-none text-white"
+          >
+            BAGIANI
+          </h1>
+          <p
+            class="text-2xl lg:text-3xl font-light tracking-tight text-neutral-200"
+          >
+            Where Craftsmanship <br />
+            Meets <span class="text-red-500 italic font-medium">Style.</span>
+          </p>
+        </div>
+
+        <p
+          class="text-base text-neutral-400 max-w-md font-light leading-relaxed border-l border-red-900/50 pl-6"
+        >
+          Designed for the modern explorer. Engineered for durability, tailored
+          for elegance. Experience the fusion of utility and high fashion.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <a
+            href="#collection"
+            class="px-8 py-3.5 bg-red-600 hover:bg-red-500 text-white font-medium rounded-sm transition-all flex items-center justify-center gap-2 group shadow-[0_0_30px_-5px_rgba(220,38,38,0.4)]"
+          >
+            Shop Now
+            <iconify-icon
+              icon="lucide:arrow-right"
+              class="group-hover:translate-x-1 transition-transform"
+            ></iconify-icon>
+          </a>
+          <a
+            href="#features"
+            class="px-8 py-3.5 bg-transparent border border-white/10 hover:border-white text-white font-medium rounded-sm transition-all flex items-center justify-center"
+          >
+            View Lookbook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section
+      class="bg-gray-50 text-slate-900 max-w-[1400px] mx-auto px-6 py-16 lg:py-24"
+    >
+      <!-- Header -->
+      <h2
+        class="text-3xl md:text-4xl text-rose-500 font-semibold tracking-tight uppercase mb-8 md:mb-12"
+      >
+        Shop by Collection
+      </h2>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="flex flex-col gap-3">
+          <div
+            class="group relative h-[500px] rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:scale-105 hover:-translate-y-2 hover:shadow-2xl bg-gray-200"
+          >
+            <img
+              src="/Shop Backpacks.jpg"
+              alt="Shop Backpacks"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40"
+            ></div>
+          </div>
+
+          <h3 class="text-2xl text-center font-semibold tracking-tight">
+            Shop Backpacks
+          </h3>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flex flex-col gap-3">
+          <div
+            class="group relative h-[500px] rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:scale-105 hover:-translate-y-2 hover:shadow-2xl bg-gray-200"
+          >
+            <img
+              src="Shop Office.jpg"
+              alt="Shop Office"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 object-top"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40"
+            ></div>
+          </div>
+
+          <h3 class="text-2xl text-center font-semibold tracking-tight">
+            Shop Office
+          </h3>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flex flex-col gap-3">
+          <div
+            class="group relative h-[500px] rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:scale-105 hover:-translate-y-2 hover:shadow-2xl bg-gray-200"
+          >
+            <img
+              src="Shop Luggage.jpg"
+              alt="Shop Luggage"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40"
+            ></div>
+          </div>
+
+          <h3 class="text-2xl font-semibold tracking-tight text-center">
+            Shop Luggage
+          </h3>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flex flex-col gap-3">
+          <div
+            class="group relative h-[500px] rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:scale-105 hover:-translate-y-2 hover:shadow-2xl bg-gray-200"
+          >
+            <img
+              src="Save On Sets.jpg"
+              alt="Save on Sets"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40"
+            ></div>
+          </div>
+
+          <h3 class="text-2xl text-center font-semibold tracking-tight">
+            Save on Sets
+          </h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- produts  -->
+    <section class="py-12 md:py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <h1
+            class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-gray-900 mb-2"
+            >Best Sellers</h1
+          >
+          <p class="text-base text-gray-500">Shop Our Bestsellers Backpacks</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex justify-center gap-8 mb-10 border-b border-gray-200">
+          <button
+            class="pb-3 text-base font-medium text-gray-900 border-b-2 border-gray-900"
+            >Backpack</button
+          >
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Product Card 1 -->
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 52%</span
+              >
+              <div class="absolute top-3 right-3 flex items-center gap-1 z-10">
+                <img src="1.jpeg" alt="brand" class="h-6 object-contain" />
+              </div>
+              <img
+                src="1.jpeg"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300"
+              />
+              <img
+                src="2.jpeg"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+              />
+              <span
+                class="absolute bottom-3 right-3 text-red-500 text-xs font-semibold rotate-12"
+                >NEW<br />LAUNCH</span
+              >
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >Hellfire Club Backpack</h3
+              >
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 5,195</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 10,799</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 2 -->
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 27%</span
+              >
+              <img
+                src="3.jpeg"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300"
+              />
+              <img
+                src="4.jpeg"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+              />
+              <span
+                class="absolute bottom-3 right-3 text-red-500 text-xs font-semibold rotate-12"
+                >NEW<br />LAUNCH</span
+              >
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >Demogorgon Hunter Backpack</h3
+              >
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 5,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 7,569</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 3 -->
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 34%</span
+              >
+              <img
+                src="5.jpeg"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300"
+              />
+              <img
+                src="6.jpeg"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+              />
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >City Run Backpack
+              </h3>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 4,995</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 7,599</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Card 4 -->
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 31%</span
+              >
+              <img
+                src="7.jpeg"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300" />
+              <img
+                src="8.jpeg"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+            /></div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >Soho Backpack - Olive</h3
+              >
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 4,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 6,499</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 31%</span
+              >
+              <img
+                src="b11.jpg"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300" />
+              <img
+                src="b12.jpg"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+            /></div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >Soho Backpack - Blue</h3
+              >
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 4,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 6,499</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 31%</span
+              >
+              <img
+                src="b13.jpg"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300" />
+              <img
+                src="b14.png"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+            /></div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >Soho Backpack - White</h3
+              >
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 4,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 6,499</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 31%</span
+              >
+              <img
+                src="b15.jpg"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300" />
+              <img
+                src="b16.jpg"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+            /></div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >Soho Backpack - Dark Blue</h3
+              >
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 4,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 6,499</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="product-card group cursor-pointer bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-2xl hover:scale-105 hover:-translate-y-2 hover:z-10"
+          >
+            <div class="relative bg-gray-50 p-4 aspect-square overflow-hidden">
+              <span
+                class="absolute top-3 left-3 bg-green-600 text-white text-xs font-medium px-2 py-1 rounded z-10"
+                >Save 31%</span
+              >
+              <img
+                src="b17.png"
+                alt="Backpack"
+                class="img-primary absolute inset-0 w-full h-full object-contain p-4 transition-opacity duration-300" />
+              <img
+                src="b18.JPG"
+                alt="Backpack Hover"
+                class="img-secondary absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-opacity duration-300"
+            /></div>
+            <div class="p-4">
+              <h3 class="text-sm font-medium text-gray-900 mb-2 line-clamp-2"
+                >Soho Backpack - Black</h3
+              >
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-red-600">₹ 4,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 6,499</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  -->
+
+    <section class="bg-white py-16 lg:py-24">
+      <div class="max-w-[1400px] mx-auto px-6">
+        <!-- Video Container -->
+        <div
+          class="relative w-full h-[380px] sm:h-[360px] md:h-[420px] lg:h-[580px] overflow-hidden"
+        >
+          <video
+            class="absolute inset-0 w-full h-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+          >
+            <source src="24006.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!--  -->
+    <!-- Scrolling announcement bar -->
+    <div class="bg-white border-b border-gray-200 overflow-hidden">
+      <div class="flex animate-scroll whitespace-nowrap py-3">
+        <div class="flex items-center space-x-8 px-8">
+          <span class="flex items-center text-gray-700 text-sm">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"
+              />
+            </svg>
+            Secure Payments | Free Shipping | Pan-India Presence
+          </span>
+          <span class="flex items-center text-gray-700 text-sm">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"
+              />
+            </svg>
+            Secure Payments | Free Shipping | Pan-India Presence
+          </span>
+          <span class="flex items-center text-gray-700 text-sm">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"
+              />
+            </svg>
+            Secure Payments | Free Shipping | Pan-India Presence
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main features section -->
+    <section class="bg-black py-16 px-6 md:px-12 lg:px-24">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <!-- Left side - Headline -->
+          <div class="text-white">
+            <h2
+              class="text-4xl md:text-5xl lg:text-6xl font-light leading-tight"
+            >
+              It's all smooth sailing,<br />
+              when you roll with us.
+            </h2>
+          </div>
+
+          <!-- Right side - Features Grid -->
+          <div class="grid grid-cols-2 gap-8">
+            <!-- Feature 1: Express Delivery -->
+            <div class="flex flex-col items-center text-center space-y-4">
+              <div class="w-16 h-16 flex items-center justify-center">
+                <svg
+                  class="w-14 h-14 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M13 10V3L4 14h7v7l9-11h-7z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M9 17l-4 4m0 0l-4-4m4 4V3"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-white text-lg font-semibold">Express Delivery</h3>
+            </div>
+
+            <!-- Feature 2: All-India Shipping -->
+            <div class="flex flex-col items-center text-center space-y-4">
+              <div class="w-16 h-16 flex items-center justify-center">
+                <svg
+                  class="w-14 h-14 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <circle cx="12" cy="12" r="10" stroke-width="1.5" />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-white text-lg font-semibold"
+                >All-India Shipping</h3
+              >
+            </div>
+
+            <!-- Feature 3: 5-Year Lifespan -->
+            <div class="flex flex-col items-center text-center space-y-4">
+              <div class="w-16 h-16 flex items-center justify-center">
+                <svg
+                  class="w-14 h-14 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-white text-lg font-semibold">5-Year Lifespan</h3>
+            </div>
+
+            <!-- Feature 4: 24x7 Customer Service -->
+            <div class="flex flex-col items-center text-center space-y-4">
+              <div class="w-16 h-16 flex items-center justify-center">
+                <svg
+                  class="w-14 h-14 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-white text-lg font-semibold"
+                >24x7 Customer Service</h3
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  -->
+    <!-- HERO / FEATURE SECTION -->
+
+    <!--  -->
+
+    <section class="py-16 px-6 md:px-12 lg:px-24">
+      <div class="max-w-6xl mx-auto">
+        <!-- Featured In Label -->
+        <div class="text-center mb-8">
+          <p class="text-gray-600 text-sm font-medium tracking-wide uppercase"
+            >What Our Customers Say</p
+          >
+        </div>
+
+        <!-- Testimonial Display -->
+        <div
+          class="text-center mb-12 min-h-[300px] flex items-center justify-center"
+        >
+          <div class="relative inline-block max-w-4xl">
+            <span
+              class="absolute -top-8 -left-8 text-gray-200 text-8xl font-serif leading-none"
+              >"</span
+            >
+            <div
+              id="testimonial-content"
+              class="transition-opacity duration-500"
+            >
+              <h2
+                class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight px-4 mb-6"
+              >
+                Elevating luggage with a bold, contemporary twist that travelers
+                have been waiting for.
+              </h2>
+              <p class="text-lg text-gray-600 font-medium"
+                >- Sarah Johnson, Travel Blogger</p
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Navigation -->
+        <div class="flex justify-center items-center space-x-4">
+          <!-- Previous Button -->
+          <button
+            id="prevBtn"
+            class="w-12 h-12 rounded-full border-2 border-gray-300 hover:border-gray-400 flex items-center justify-center transition-colors group"
+          >
+            <svg
+              class="w-5 h-5 text-gray-600 group-hover:text-gray-800"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </button>
+
+          <!-- Pagination Dots -->
+          <div class="flex space-x-2" id="dotsContainer">
+            <button
+              class="dot w-2 h-2 rounded-full bg-gray-900 transition-colors"
+              data-index="0"
+            ></button>
+            <button
+              class="dot w-2 h-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+              data-index="1"
+            ></button>
+            <button
+              class="dot w-2 h-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+              data-index="2"
+            ></button>
+            <button
+              class="dot w-2 h-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+              data-index="3"
+            ></button>
+            <button
+              class="dot w-2 h-2 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors"
+              data-index="4"
+            ></button>
+          </div>
+
+          <!-- Next Button -->
+          <button
+            id="nextBtn"
+            class="w-12 h-12 rounded-full border-2 border-gray-300 hover:border-gray-400 flex items-center justify-center transition-colors group"
+          >
+            <svg
+              class="w-5 h-5 text-gray-600 group-hover:text-gray-800"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!--  -->
+    <section class="bg-white py-20">
+      <div class="max-w-[1600px] mx-auto px-6">
+        <!-- Header -->
+        <div class="flex flex-col gap-4 mb-12">
+          <h2
+            class="text-4xl md:text-5xl text-black font-semibold tracking-tight"
+          >
+            Dive Into Our Luggage Collections
+          </h2>
+
+          <a
+            href="#"
+            class="inline-block text-black w-fit text-sm font-medium border-b border-black pb-1 hover:opacity-70 transition"
+          >
+            View all collections
+          </a>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="group relative overflow-hidden">
+            <img
+              src="puffer.jpg"
+              alt="The Puffer Pop Luggage"
+              class="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <!-- Overlay -->
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+            ></div>
+
+            <!-- Text -->
+            <div
+              class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white"
+            >
+              <h3 class="text-lg font-medium">The Puffer Pop Backpack</h3>
+
+              <span
+                class="text-xl transform transition group-hover:translate-x-1"
+                >→</span
+              >
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group relative overflow-hidden">
+            <img
+              src="avaitor.jpg"
+              alt="The Aviator Luggage"
+              class="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+            ></div>
+
+            <div
+              class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white"
+            >
+              <h3 class="text-lg font-medium">The Aviator Luggage</h3>
+              <span
+                class="text-xl transform transition group-hover:translate-x-1"
+                >→</span
+              >
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group relative overflow-hidden">
+            <img
+              src="Couple Travel.jpg"
+              alt="The Wayfarer Luggage"
+              class="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+            ></div>
+
+            <div
+              class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white"
+            >
+              <h3 class="text-lg font-medium">The Couple Travel</h3>
+              <span
+                class="text-xl transform transition group-hover:translate-x-1"
+                >→</span
+              >
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group relative overflow-hidden">
+            <img
+              src="Travel Collection.jpg"
+              alt="The Carbon Trunk"
+              class="w-full h-[520px] object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+            ></div>
+
+            <div
+              class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white"
+            >
+              <h3 class="text-lg font-medium">The Travel Collection</h3>
+              <span
+                class="text-xl transform transition group-hover:translate-x-1"
+                >→</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--  -->
+    <section class="relative w-full h-screen overflow-hidden">
+      <!-- Slider Container -->
+      <div
+        id="slider"
+        class="relative w-full h-full transition-transform duration-1000 ease-in-out"
+      >
+        <!-- ================= SLIDE 1 ================= -->
+        <div
+          class="slide absolute inset-0 w-full h-full bg-[url('w1.jpg')] bg-cover bg-no-repeat bg-right"
+        >
+          <!-- Overlay for text readability -->
+          <div class="absolute inset-0"></div>
+
+          <div
+            class="relative z-10 grid grid-cols-1 lg:grid-cols-2 h-full items-center"
+          >
+            <!-- Left Content -->
+            <div
+              class="flex flex-col justify-center px-8 md:px-16 lg:px-24 space-y-8"
+            >
+              <h1
+                class="text-5xl md:text-6xl lg:text-7xl text-black font-bold leading-tight"
+              >
+                Invest in your <br />
+                <span class="text-red-500">ADVENTURES.</span>
+              </h1>
+
+              <button
+                class="bg-red-500 hover:bg-red-600 text-white font-semibold py-4 px-10 rounded-full text-lg transition-colors w-fit"
+              >
+                Shop Backpacks
+              </button>
+            </div>
+
+            <!-- Empty right column (background image visible here) -->
+            <div></div>
+          </div>
+        </div>
+
+        <!-- ================= SLIDE 2 ================= -->
+        <div
+          class="slide absolute inset-0 w-full h-full opacity-0 bg-[url('w2.jpg')] bg-cover bg-no-repeat bg-right"
+        >
+          <div class="absolute"></div>
+
+          <div
+            class="relative z-10 grid grid-cols-1 lg:grid-cols-2 h-full items-center"
+          >
+            <div
+              class="flex flex-col justify-center px-8 md:px-16 lg:px-24 space-y-8"
+            >
+              <h1
+                class="text-5xl md:text-6xl lg:text-7xl font-bold text-black leading-tight"
+              >
+                Pack smart, <br />
+                <span class="text-red-500">TRAVEL BETTER.</span>
+              </h1>
+
+              <button
+                class="bg-red-500 hover:bg-red-600 text-white font-semibold py-4 px-10 rounded-full text-lg transition-colors w-fit"
+              >
+                Shop Backpacks
+              </button>
+            </div>
+
+            <div></div>
+          </div>
+        </div>
+
+        <!-- ================= SLIDE 3 ================= -->
+      </div>
+
+      <!-- ================= SLIDE INDICATORS ================= -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-3 z-20"
+      >
+        <div class="indicator w-3 h-3 rounded-full bg-red-500"></div>
+        <div class="indicator w-3 h-3 rounded-full bg-gray-300"></div>
+        <div class="indicator w-3 h-3 rounded-full bg-gray-300"></div>
+      </div>
+    </section>
+
+   
+    <!-- Main Content -->
+    <main class="w-full py-8 overflow-hidden">
+      <!-- Section Title -->
+      <div class="text-center mb-8">
+        <h2
+          class="text-4xl md:text-5xl font-bold tracking-tight text-[#ff3333]"
+        >
+          See our luggage in real life
+      </div>
+
+      <!-- Horizontal Scroll Container -->
+      <div
+        class="flex overflow-x-auto no-scrollbar gap-14 px-4 md:px-8 pb-8 snap-x snap-mandatory w-full"
+      >
+        <!-- Card 1: Samay Raina -->
+        <div class="flex-none w-[280px] md:w-[320px] snap-center group">
+          <!-- Name -->
+          <h3
+            class="text-center text-[#ff3333] font-semibold text-lg mb-3 tracking-tight"
+          >
+            Samay Raina x Ashish<br />Chanchlani
+          </h3>
+
+          <!-- Video/Image Card -->
+          <div
+            class="relative w-full aspect-[9/14] rounded-2xl overflow-hidden bg-gray-100 shadow-sm border border-gray-100"
+          >
+            <!-- Background Image (Simulating Video Thumbnail) -->
+            <img
+              src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg"
+              alt="Luggage Video"
+              class="w-full h-full object-cover"
+            />
+
+            <!-- Overlay Play Button -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-14 h-14 bg-black/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white pl-1"
+              >
+                <i data-lucide="play" class="w-6 h-6 fill-white"></i>
+              </div>
+            </div>
+
+            <!-- Mute Icon -->
+            <div class="absolute top-3 right-3">
+              <div
+                class="w-8 h-8 bg-black/60 rounded-full flex items-center justify-center text-white"
+              >
+                <i data-lucide="volume-x" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Details -->
+          <div class="mt-3 flex gap-6 items-start">
+            <!-- Product Thumb -->
+            <div
+              class="w-12 h-16 flex-shrink-0 bg-gray-50 rounded-md border border-gray-200 overflow-hidden"
+            >
+              <img
+                src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg"
+                class="w-full h-full object-cover p-1"
+              />
+            </div>
+
+            <!-- Info -->
+            <div class="flex-1 min-w-0">
+              <p
+                class="text-xs font-semibold text-gray-900 truncate leading-tight mb-1"
+              >
+                Front Open Cabin Hard Luggage – Spring...
+              </p>
+              <div class="flex items-baseline gap-2 mb-2">
+                <span class="text-sm font-semibold text-gray-900">₹ 6,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 13,999</span
+                >
+              </div>
+              <button
+                class="bg-[#ff3333] hover:bg-red-600 text-white text-xs font-medium py-1.5 px-4 rounded-full transition-colors"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Vir Saini -->
+        <div class="flex-none w-[280px] md:w-[320px] snap-center group">
+          <h3
+            class="text-center text-[#ff3333] font-semibold text-lg mb-3 tracking-tight h-[56px] flex items-end justify-center pb-0"
+          >
+            Vir Saini
+          </h3>
+
+          <div
+            class="relative w-full aspect-[9/14] rounded-2xl overflow-hidden bg-gray-100 shadow-sm border border-gray-100"
+          >
+            <img
+              src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg"
+              alt="Tennis Video"
+              class="w-full h-full object-cover"
+            />
+
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-14 h-14 bg-black/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white pl-1"
+              >
+                <i data-lucide="play" class="w-6 h-6 fill-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 right-3">
+              <div
+                class="w-8 h-8 bg-black/60 rounded-full flex items-center justify-center text-white"
+              >
+                <i data-lucide="volume-x" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex gap-3 items-start">
+            <div
+              class="w-12 h-16 flex-shrink-0 bg-gray-50 rounded-md border border-gray-200 overflow-hidden"
+            >
+              <img
+                src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp"
+                class="w-full h-full object-cover p-1"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p
+                class="text-xs font-semibold text-gray-900 truncate leading-tight mb-1"
+              >
+                Front Open Cabin Hard Luggage – Cloud...
+              </p>
+              <div class="flex items-baseline gap-2 mb-2">
+                <span class="text-sm font-semibold text-gray-900">₹ 6,195</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 13,999</span
+                >
+              </div>
+              <button
+                class="bg-[#ff3333] hover:bg-red-600 text-white text-xs font-medium py-1.5 px-4 rounded-full transition-colors"
+              >
+                Sold out
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Siddarth -->
+        <div class="flex-none w-[280px] md:w-[320px] snap-center group">
+          <h3
+            class="text-center text-[#ff3333] font-semibold text-lg mb-3 tracking-tight h-[56px] flex items-end justify-center pb-0"
+          >
+            Siddarth
+          </h3>
+
+          <div
+            class="relative w-full aspect-[9/14] rounded-2xl overflow-hidden bg-gray-100 shadow-sm border border-gray-100"
+          >
+            <img
+              src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp"
+              alt="Laptop Video"
+              class="w-full h-full object-cover"
+            />
+
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-14 h-14 bg-black/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white pl-1"
+              >
+                <i data-lucide="play" class="w-6 h-6 fill-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 right-3">
+              <div
+                class="w-8 h-8 bg-black/60 rounded-full flex items-center justify-center text-white"
+              >
+                <i data-lucide="volume-x" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex gap-3 items-start">
+            <div
+              class="w-12 h-16 flex-shrink-0 bg-gray-50 rounded-md border border-gray-200 overflow-hidden"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=200"
+                class="w-full h-full object-cover p-1"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p
+                class="text-xs font-semibold text-gray-900 truncate leading-tight mb-1"
+              >
+                The Original Hard Luggage - Cabin
+              </p>
+              <div class="flex items-baseline gap-2 mb-2">
+                <span class="text-sm font-semibold text-gray-900">₹ 5,395</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 13,999</span
+                >
+              </div>
+              <button
+                class="bg-[#ff3333] hover:bg-red-600 text-white text-xs font-medium py-1.5 px-4 rounded-full transition-colors"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Aryana Dalal -->
+        <div class="flex-none w-[280px] md:w-[320px] snap-center group">
+          <h3
+            class="text-center text-[#ff3333] font-semibold text-lg mb-3 tracking-tight h-[56px] flex items-end justify-center pb-0"
+          >
+            Aryana Dalal
+          </h3>
+
+          <div
+            class="relative w-full aspect-[9/14] rounded-2xl overflow-hidden bg-gray-100 shadow-sm border border-gray-100"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800&auto=format&fit=crop"
+              alt="Coconut Video"
+              class="w-full h-full object-cover"
+            />
+
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-14 h-14 bg-black/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white pl-1"
+              >
+                <i data-lucide="play" class="w-6 h-6 fill-white"></i>
+              </div>
+            </div>
+            <div class="absolute top-3 right-3">
+              <div
+                class="w-8 h-8 bg-black/60 rounded-full flex items-center justify-center text-white"
+              >
+                <i data-lucide="volume-x" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex gap-5 items-start">
+            <div
+              class="w-12 h-16 flex-shrink-0 bg-gray-50 rounded-md border border-gray-200 overflow-hidden"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=200"
+                class="w-full h-full object-cover p-1"
+              />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p
+                class="text-xs font-semibold text-gray-900 truncate leading-tight mb-1"
+              >
+                Zest Daypack
+              </p>
+              <div class="flex items-baseline gap-2 mb-2">
+                <span class="text-sm font-semibold text-gray-900">₹ 3,495</span>
+                <span class="text-xs text-gray-400 line-through"
+                  >MRP ₹ 11,999</span
+                >
+              </div>
+              <button
+                class="bg-[#ff3333] hover:bg-red-600 text-white text-xs font-medium py-1.5 px-4 rounded-full transition-colors"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partial Card for scroll hint -->
+        <div class="flex-none w-[40px] md:w-[60px] snap-center"></div>
+      </div>
+    </main>
+
+    <!--  -->
+    <footer class="w-full bg-[#fff]">
+      <!-- ================= TOP NEWSLETTER BAR ================= -->
+      <div class="border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-10 text-center space-y-6">
+          <p class="text-sm text-gray-800">
+            Join Us For Latest Launch and Offers
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <input
+              type="email"
+              placeholder="E-mail"
+              class="w-full sm:w-72 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none"
+            />
+            <button
+              class="flex items-center gap-2 bg-black text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-gray-800 transition"
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MAIN FOOTER ================= -->
+      <div
+        class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-4 gap-12"
+      >
+        <!-- LEFT -->
+        <div class="space-y-6">
+          <div class="text-5xl font-black">U</div>
+
+          <div>
+            <h4 class="font-semibold text-gray-900">
+              Sign up for latest offers & product launches
+            </h4>
+            <p class="text-sm text-gray-600 mt-1">
+              Spam-free, good stuff only! Promise.
+            </p>
+          </div>
+
+          <div class="relative max-w-xs">
+            <input
+              type="email"
+              placeholder="E-mail"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg pr-10 focus:outline-none"
+            />
+            <span
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 cursor-pointer"
+            >
+              →
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4 pt-6">
+            <span
+              class="w-8 h-8 rounded-full border flex items-center justify-center text-sm"
+            >
+              ◎
+            </span>
+          </div>
+
+          <p class="text-xs text-gray-500 pt-4"> © 2025, BAGIANI Luggage. </p>
+        </div>
+
+        <!-- LINKS -->
+        <div class="space-y-6">
+          <h5 class="font-semibold text-gray-900">Links</h5>
+
+          <ul class="space-y-3 text-sm text-gray-600">
+            <li>Warranty Policy</li>
+            <li>Warranty Registration</li>
+            <li>Claim Warranty</li>
+            <li>Privacy Policy</li>
+            <li>Returns & Exchanges</li>
+            <li>Shipping Policy</li>
+            <li>Terms & Conditions</li>
+            <li>Return Request</li>
+            <li>Store Locator</li>
+            <li>Ticket Status</li>
+          </ul>
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="hidden lg:block w-px bg-gray-300 mx-auto"></div>
+
+        <!-- CONTACT -->
+        <div class="space-y-6">
+          <h5 class="font-semibold text-gray-900">Contact</h5>
+
+          <p class="text-sm text-gray-700">
+            <strong>BAGIANI Industries (India) Ltd.</strong><br />
+            <em class="text-gray-500"> CIN : </em>
+          </p>
+
+          <p class="text-sm text-gray-600"> Toll free no. : 123456789 </p>
+
+          <p class="text-sm text-gray-600">
+            Email us :
+            <a href="" class="underline"> customercare@bagiani.in </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- <script>
+        // Search Popup
+        const searchBtn = document.querySelector('.search-btn');
+        const searchPopup = document.querySelector('.search-popup');
+        const closeSearch = document.querySelector('.close-search');
+        const searchBox = document.querySelector('.search-box');
+
+        searchBtn.addEventListener('click', () => {
+            searchPopup.classList.add('active');
+            setTimeout(() => searchBox.focus(), 300);
+        });
+
+        closeSearch.addEventListener('click', () => {
+            searchPopup.classList.remove('active');
+        });
+
+        searchPopup.addEventListener('click', (e) => {
+            if (e.target === searchPopup) {
+                searchPopup.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && searchPopup.classList.contains('active')) {
+                searchPopup.classList.remove('active');
+            }
+        });
+        function toggleSearch() {
+            const overlay = document.getElementById('search-overlay');
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    overlay.querySelector('input').focus();
+                }, 10);
+            } else {
+                overlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+    </script> -->
+    <script>
+      const testimonials = [
+        {
+          text: "Elevating luggage with a bold, contemporary twist that travelers have been waiting for.",
+          author: "Sarah Johnson, Travel Blogger",
+        },
+        {
+          text: "These bags are game-changers! The quality is exceptional and the design is so modern. Perfect for my business trips.",
+          author: "Michael Chen, Business Consultant",
+        },
+        {
+          text: "I've traveled to 30+ countries with my Urban Jungle backpack. It's durable, stylish, and incredibly functional. Best investment ever!",
+          author: "Priya Sharma, Adventure Photographer",
+        },
+        {
+          text: "The attention to detail is remarkable. From the smooth zippers to the smart compartments, everything is thoughtfully designed.",
+          author: "David Martinez, Tech Entrepreneur",
+        },
+        {
+          text: "Finally, a bag that looks professional yet has all the features modern travelers need. The 5-year warranty gives me peace of mind.",
+          author: "Aisha Patel, Corporate Executive",
+        },
+      ];
+
+      let currentIndex = 0;
+      const testimonialContent = document.getElementById("testimonial-content");
+      const dots = document.querySelectorAll(".dot");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      function updateTestimonial() {
+        // Fade out
+        testimonialContent.style.opacity = "0";
+
+        setTimeout(() => {
+          // Update content
+          testimonialContent.innerHTML = `
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight px-4 mb-6">
+                        ${testimonials[currentIndex].text}
+                    </h2>
+                    <p class="text-lg text-gray-600 font-medium">- ${testimonials[currentIndex].author}</p>
+                `;
+
+          // Fade in
+          testimonialContent.style.opacity = "1";
+        }, 300);
+
+        // Update dots
+        dots.forEach((dot, index) => {
+          if (index === currentIndex) {
+            dot.classList.remove("bg-gray-300");
+            dot.classList.add("bg-gray-900");
+          } else {
+            dot.classList.remove("bg-gray-900");
+            dot.classList.add("bg-gray-300");
+          }
+        });
+      }
+
+      prevBtn.addEventListener("click", () => {
+        currentIndex =
+          (currentIndex - 1 + testimonials.length) % testimonials.length;
+        updateTestimonial();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % testimonials.length;
+        updateTestimonial();
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          currentIndex = parseInt(e.target.getAttribute("data-index"));
+          updateTestimonial();
+        });
+      });
+
+      // Auto-play carousel
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % testimonials.length;
+        updateTestimonial();
+      }, 5000);
+    </script>
+    <script>
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+      const indicators = document.querySelectorAll(".indicator");
+      const totalSlides = slides.length;
+
+      function showSlide(index) {
+        // Hide all slides
+        slides.forEach((slide, i) => {
+          if (i === index) {
+            slide.style.opacity = "1";
+            slide.style.zIndex = "10";
+          } else {
+            slide.style.opacity = "0";
+            slide.style.zIndex = "1";
+          }
+        });
+
+        // Update indicators
+        indicators.forEach((indicator, i) => {
+          if (i === index) {
+            indicator.classList.remove("bg-gray-300");
+            indicator.classList.add("bg-red-500");
+          } else {
+            indicator.classList.remove("bg-red-500");
+            indicator.classList.add("bg-gray-300");
+          }
+        });
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        showSlide(currentSlide);
+      }
+
+      // Auto-play slider every 4 seconds
+      setInterval(nextSlide, 4000);
+
+      // Initialize first slide
+      showSlide(0);
+    </script>
+    <script>
+      const searchIcon = document.getElementById("searchIcon");
+      const searchOverlay = document.getElementById("searchOverlay");
+      const closeSearch = document.getElementById("closeSearch");
+
+      searchIcon.addEventListener("click", () => {
+        searchOverlay.classList.remove("hidden");
+      });
+
+      closeSearch.addEventListener("click", () => {
+        searchOverlay.classList.add("hidden");
+      });
+    </script>
+    <script>
+      const scrollContainer = document.getElementById("scrollContainer");
+      const slideLeft = document.getElementById("slideLeft");
+      const slideRight = document.getElementById("slideRight");
+
+      // Slide functionality
+      function updateButtons() {
+        const scrollLeft = scrollContainer.scrollLeft;
+        const maxScroll =
+          scrollContainer.scrollWidth - scrollContainer.clientWidth;
+
+        slideLeft.disabled = scrollLeft <= 0;
+        slideRight.disabled = scrollLeft >= maxScroll - 5;
+      }
+
+      slideLeft.addEventListener("click", () => {
+        scrollContainer.scrollBy({
+          left: -350,
+          behavior: "smooth",
+        });
+      });
+
+      slideRight.addEventListener("click", () => {
+        scrollContainer.scrollBy({
+          left: 350,
+          behavior: "smooth",
+        });
+      });
+
+      scrollContainer.addEventListener("scroll", updateButtons);
+
+      // Initial button state
+      updateButtons();
+
+      // Mouse drag to scroll
+      let isDragging = false;
+      let startX;
+      let scrollLeftPos;
+
+      scrollContainer.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.pageX - scrollContainer.offsetLeft;
+        scrollLeftPos = scrollContainer.scrollLeft;
+        scrollContainer.style.cursor = "grabbing";
+      });
+
+      scrollContainer.addEventListener("mouseleave", () => {
+        isDragging = false;
+        scrollContainer.style.cursor = "grab";
+      });
+
+      scrollContainer.addEventListener("mouseup", () => {
+        isDragging = false;
+        scrollContainer.style.cursor = "grab";
+      });
+
+      scrollContainer.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const x = e.pageX - scrollContainer.offsetLeft;
+        const walk = (x - startX) * 2;
+        scrollContainer.scrollLeft = scrollLeftPos - walk;
+      });
+
+      // Play button functionality
+      document.querySelectorAll(".play-button").forEach((button) => {
+        button.addEventListener("click", (e) => {
+          e.stopPropagation();
+          alert("Video playback would start here!");
+        });
+      });
+
+      // Mute button functionality
+      document.querySelectorAll(".mute-button").forEach((button) => {
+        button.addEventListener("click", (e) => {
+          e.stopPropagation();
+          console.log("Mute toggled");
+        });
+      });
+    </script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
